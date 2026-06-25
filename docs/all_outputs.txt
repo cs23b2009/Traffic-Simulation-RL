@@ -1,0 +1,527 @@
+============================================================
+OUTPUTS FOR Traffic Simulation RL.ipynb
+============================================================
+
+--- Cell 1 ---
+Source: !pip install torch...
+Collecting torch
+  Downloading torch-2.11.0-cp313-cp313-win_amd64.whl.metadata (29 kB)
+Requirement already satisfied: filelock in c:\users\navan\anaconda3\lib\site-packages (from torch) (3.20.0)
+Requirement already satisfied: typing-extensions>=4.10.0 in c:\users\navan\anaconda3\lib\site-packages (from torch) (4.15.0)
+Requirement already satisfied: setuptools<82 in c:\users\navan\anaconda3\lib\site-packages (from torch) (80.9.0)
+Requirement already satisfied: sympy>=1.13.3 in c:\users\navan\anaconda3\lib\site-packages (from torch) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in c:\users\navan\anaconda3\lib\site-packages (from torch) (3.5)
+Requirement already satisfied: jinja2 in c:\users\navan\anaconda3\lib\site-packages (from torch) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in c:\users\navan\anaconda3\lib\site-packages (from torch) (2025.10.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in c:\users\navan\anaconda3\lib\site-packages (from sympy>=1.13.3->torch) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\navan\anaconda3\lib\site-packages (from jinja2->torch) (3.0.2)
+Downloading torch-2.11.0-cp313-cp313-win_amd64.whl (114.6 MB)
+   ---------------------------------------- 0.0/114.6 MB ? eta -:--:--
+   - -------------------------------------- 3.4/114.6 MB 17.6 MB/s eta 0:00:07
+   -- ------------------------------------- 6.8/114.6 MB 17.0 MB/s eta 0:00:07
+   --- ------------------------------------ 11.0/114.6 MB 18.2 MB/s eta 0:00:06
+   ---- ----------------------------------- 13.9/114.6 MB 16.8 MB/s eta 0:00:06
+   ----- ---------------------------------- 16.8/114.6 MB 16.5 MB/s eta 0:00:06
+   ------- -------------------------------- 20.2/114.6 MB 16.4 MB/s eta 0:00:06
+   -------- ------------------------------- 24.4/114.6 MB 16.5 MB/s eta 0:00:06
+   --------- ------------------------------ 27.5/114.6 MB 16.4 MB/s eta 0:00:06
+   ---------- ----------------------------- 29.9/114.6 MB 15.8 MB/s eta 0:00:06
+   ----------- ---------------------------- 33.3/114.6 MB 16.0 MB/s eta 0:00:06
+   ------------ --------------------------- 36.7/114.6 MB 16.0 MB/s eta 0:00:05
+   -------------- ------------------------- 40.4/114.6 MB 16.0 MB/s eta 0:00:05
+   --------------- ------------------------ 44.0/114.6 MB 16.1 MB/s eta 0:00:05
+   ---------------- ----------------------- 47.7/114.6 MB 16.3 MB/s eta 0:00:05
+   ------------------ --------------------- 51.9/114.6 MB 16.5 MB/s eta 0:00:04
+   ------------------- -------------------- 56.1/114.6 MB 16.7 MB/s eta 0:00:04
+   --------------------- ------------------ 60.3/114.6 MB 16.9 MB/s eta 0:00:04
+   ---------------------- ----------------- 64.7/114.6 MB 17.1 MB/s eta 0:00:03
+   ------------------------ --------------- 68.9/114.6 MB 17.3 MB/s eta 0:00:03
+   ------------------------- -------------- 73.7/114.6 MB 17.6 MB/s eta 0:00:03
+   --------------------------- ------------ 77.6/114.6 MB 17.6 MB/s eta 0:00:03
+   ---------------------------- ----------- 81.8/114.6 MB 17.7 MB/s eta 0:00:02
+   ----------------------------- ---------- 85.7/114.6 MB 17.8 MB/s eta 0:00:02
+   ------------------------------- -------- 89.4/114.6 MB 17.7 MB/s eta 0:00:02
+   -------------------------------- ------- 93.6/114.6 MB 17.8 MB/s eta 0:00:02
+   --------------------------------- ------ 97.3/114.6 MB 17.8 MB/s eta 0:00:01
+   ---------------------------------- ---- 101.4/114.6 MB 17.9 MB/s eta 0:00:01
+   ----------------------------------- --- 105.4/114.6 MB 17.9 MB/s eta 0:00:01
+   ------------------------------------- - 109.1/114.6 MB 17.9 MB/s eta 0:00:01
+   --------------------------------------  112.7/114.6 MB 18.0 MB/s eta 0:00:01
+   --------------------------------------  114.3/114.6 MB 17.8 MB/s eta 0:00:01
+   --------------------------------------  114.3/114.6 MB 17.8 MB/s eta 0:00:01
+   --------------------------------------  114.3/114.6 MB 17.8 MB/s eta 0:00:01
+   ---------------------------------------- 114.6/114.6 MB 16.4 MB/s  0:00:06
+Installing collected packages: torch
+Successfully installed torch-2.11.0
+
+
+--- Cell 2 ---
+Source: # ── Library Imports ───────────────────────────────────────────────────────────...
+Libraries loaded. Seed set to 42
+
+
+--- Cell 3 ---
+Source: class TrafficEnv:...
+State dim: 6, Action dim: 2
+Initial state: [0. 0. 0. 0. 0. 0.]
+After step(0): reward=0.1000, done=False
+
+
+--- Cell 4 ---
+Source: class FixedTimeController:...
+=== Fixed-Time Controller Results ===
+  avg_waiting_time         : 11.9620
+  avg_queue_length         : 11.9620
+  total_throughput         : 884.0000
+  avg_reward               : 0.0186
+<Figure size 1650x440 with 3 Axes>
+[Image: traffic py images/1.png]
+
+
+--- Cell 5 ---
+Source: # ── Shared training utilities ─────────────────────────────────────────────────...
+
+
+--- Cell 6 ---
+Source: class ValueIterationAgent:...
+<Figure size 1100x440 with 1 Axes>
+[Image: traffic py images/2.png]
+Value Iteration final stats: {'avg_waiting_time': np.float32(7.766), 'avg_queue_length': np.float32(7.766), 'total_throughput': np.float64(824.0), 'avg_reward': np.float32(0.037098337)}
+
+
+--- Cell 7 ---
+Source: class DPAgent:...
+<Figure size 1100x440 with 1 Axes>
+[Image: traffic py images/3.png]
+Policy Iteration stats: {'avg_waiting_time': np.float32(9.192), 'avg_queue_length': np.float32(9.192), 'total_throughput': np.float64(956.0), 'avg_reward': np.float32(0.041980002)}
+
+
+--- Cell 8 ---
+Source: class MonteCarloAgent:...
+<Figure size 1100x440 with 1 Axes>
+[Image: traffic py images/4.png]
+Monte Carlo final stats: {'avg_waiting_time': np.float32(8.768), 'avg_queue_length': np.float32(8.768), 'total_throughput': np.float64(866.0), 'avg_reward': np.float32(0.03545334)}
+
+
+--- Cell 9 ---
+Source: class OffPolicyMCAgent:...
+<Figure size 1100x440 with 1 Axes>
+[Image: traffic py images/5.png]
+Off-Policy MC stats: {'avg_waiting_time': np.float32(8.576), 'avg_queue_length': np.float32(8.576), 'total_throughput': np.float64(862.0), 'avg_reward': np.float32(0.03617334)}
+
+
+--- Cell 10 ---
+Source: class TD0Agent:...
+Episode 100, Reward: 17.98
+Episode 200, Reward: 17.95
+Episode 300, Reward: 18.61
+Episode 400, Reward: 17.16
+Episode 500, Reward: 17.42
+Episode 600, Reward: 19.21
+<Figure size 1100x440 with 1 Axes>
+[Image: traffic py images/6.png]
+TD(0) final stats: {'avg_waiting_time': np.float32(8.774), 'avg_queue_length': np.float32(8.774), 'total_throughput': np.float64(896.0), 'avg_reward': np.float32(0.038418338)}
+
+
+--- Cell 11 ---
+Source: class QLearningAgent:...
+Episode 100, Reward: 18.42
+Episode 200, Reward: 20.52
+Episode 300, Reward: 18.77
+Episode 400, Reward: 20.25
+Episode 500, Reward: 21.94
+Episode 600, Reward: 19.47
+<Figure size 1100x440 with 1 Axes>
+[Image: traffic py images/7.png]
+Q-Learning final stats: {'avg_waiting_time': np.float32(7.948), 'avg_queue_length': np.float32(7.948), 'total_throughput': np.float64(853.0), 'avg_reward': np.float32(0.038936667)}
+
+
+--- Cell 12 ---
+Source: class SARSAAgent:...
+<Figure size 1100x440 with 1 Axes>
+[Image: traffic py images/8.png]
+SARSA final stats: {'avg_waiting_time': np.float32(8.402), 'avg_queue_length': np.float32(8.402), 'total_throughput': np.float64(881.0), 'avg_reward': np.float32(0.03908834)}
+
+
+--- Cell 13 ---
+Source: class RLearningAgent:...
+<Figure size 1100x440 with 1 Axes>
+[Image: traffic py images/9.png]
+R-Learning final stats: {'avg_waiting_time': np.float32(8.632), 'avg_queue_length': np.float32(8.632), 'total_throughput': np.float64(909.0), 'avg_reward': np.float32(0.04054667)}
+Estimated avg reward per step (rho): -0.0035
+
+
+--- Cell 14 ---
+Source: class SARSALambdaAgent:...
+<Figure size 1100x440 with 1 Axes>
+[Image: traffic py images/10.png]
+SARSA(λ) final stats: {'avg_waiting_time': np.float32(8.61), 'avg_queue_length': np.float32(8.61), 'total_throughput': np.float64(908.0), 'avg_reward': np.float32(0.040575005)}
+
+
+--- Cell 15 ---
+Source: class LinearFAAgent:...
+<Figure size 1100x440 with 1 Axes>
+[Image: traffic py images/11.png]
+Linear FA stats: {'avg_waiting_time': np.float32(9.218), 'avg_queue_length': np.float32(9.218), 'total_throughput': np.float64(839.0), 'avg_reward': np.float32(0.030128337)}
+
+
+--- Cell 16 ---
+Source: # ── MLP Definition ────────────────────────────────────────────────────────────...
+<Figure size 1100x440 with 1 Axes>
+[Image: traffic py images/12.png]
+DQN final stats: {'avg_waiting_time': np.float32(8.302), 'avg_queue_length': np.float32(8.302), 'total_throughput': np.float64(845.0), 'avg_reward': np.float32(0.03607167)}
+
+
+--- Cell 17 ---
+Source: class REINFORCEAgent:...
+<Figure size 1100x440 with 1 Axes>
+[Image: traffic py images/13.png]
+REINFORCE stats: {'avg_waiting_time': np.float32(7.966), 'avg_queue_length': np.float32(7.966), 'total_throughput': np.float64(843.0), 'avg_reward': np.float32(0.03783167)}
+
+
+--- Cell 18 ---
+Source: # ── Network Definitions ───────────────────────────────────────────────────────...
+<Figure size 1100x440 with 1 Axes>
+[Image: traffic py images/14.png]
+Actor-Critic final stats: {'avg_waiting_time': np.float32(8.188), 'avg_queue_length': np.float32(8.188), 'total_throughput': np.float64(888.0), 'avg_reward': np.float32(0.041036673)}
+
+
+--- Cell 19 ---
+Source: def eval_tabular(agent, n_episodes=20):...
+Evaluating all agents (greedy, 20 episodes each)...
+
+Method                  Avg Wait        Avg Queue    Throughput   Avg Reward
+---------------------------------------------------------------------------
+Fixed-Time                11.962           11.962         884.0       0.0186
+Value Iter                 8.440            8.440         893.0       0.0401
+Policy Iter                8.377            8.377         889.9       0.0401
+MC On-Policy               9.525            9.525         887.9       0.0332
+MC Off-Policy              8.745            8.745         887.6       0.0378
+TD(0)                      9.026            9.026         893.5       0.0367
+Q-Learning                 8.406            8.406         890.5       0.0400
+SARSA                      8.420            8.420         887.6       0.0396
+R-Learning                 8.278            8.278         881.6       0.0399
+SARSA(lambda)              8.366            8.366         888.1       0.0400
+Linear FA                  9.144            9.144         891.8       0.0358
+DQN                        8.385            8.385         886.9       0.0398
+REINFORCE                  8.481            8.481         893.1       0.0398
+Actor-Critic               8.392            8.392         887.7       0.0398
+
+
+--- Cell 20 ---
+Source: methods = list(results.keys())...
+<Figure size 2200x550 with 3 Axes>
+[Image: traffic py images/15.png]
+
+
+--- Cell 21 ---
+Source: def normalize_curve(rw):...
+<Figure size 1540x550 with 1 Axes>
+[Image: traffic py images/16.png]
+
+
+--- Cell 22 ---
+Source: def convergence_episode(rewards, threshold=0.80, window=30):...
+<Figure size 880x440 with 1 Axes>
+[Image: traffic py images/17.png]
+Convergence episodes: {'MC On-Policy': 30, 'TD(0)': 30, 'Linear FA': 30, 'Actor-Critic': 30, 'SARSA(lambda)': 84, 'Policy Iter': 124, 'MC Off-Policy': 124, 'Q-Learning': 135, 'Value Iter': 223, 'DQN': 234, 'REINFORCE': 262, 'SARSA': 276, 'R-Learning': 314}
+
+
+--- Cell 23 ---
+Source: print('=' * 90)...
+==========================================================================================
+                                FINAL COMPARATIVE SUMMARY                                 
+==========================================================================================
+Rank   Method                 Avg Wait    Avg Queue    Throughput    Avg Reward
+------------------------------------------------------------------------------------------
+1      R-Learning                8.278        8.278         1.763        0.0399 ★
+2      SARSA(lambda)             8.366        8.366         1.776        0.0400  
+3      Policy Iter               8.377        8.377         1.780        0.0401  
+4      DQN                       8.385        8.385         1.774        0.0398  
+5      Actor-Critic              8.392        8.392         1.775        0.0398  
+6      Q-Learning                8.406        8.406         1.781        0.0400  
+7      SARSA                     8.420        8.420         1.775        0.0396  
+8      Value Iter                8.440        8.440         1.786        0.0401  
+9      REINFORCE                 8.481        8.481         1.786        0.0398  
+10     MC Off-Policy             8.745        8.745         1.775        0.0378  
+11     TD(0)                     9.026        9.026         1.787        0.0367  
+12     Linear FA                 9.144        9.144         1.784        0.0358  
+13     MC On-Policy              9.525        9.525         1.776        0.0332  
+14     Fixed-Time               11.962       11.962         1.768        0.0186  
+==========================================================================================
+
+✓ Best overall performer: R-Learning
+
+
+--- Cell 24 ---
+Source: # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━...
+✅ Q-Learning table   → q_table.pkl
+✅ SARSA table        → sarsa_table.pkl
+✅ DP policy + model  → dp_policy.pkl
+✅ Monte Carlo table  → mc_table.pkl
+✅ DQN weights        → dqn_weights.pt
+✅ Actor-Critic       → actor_weights.pt
+
+All 6 models saved to sumo_traffic/models/
+
+Run any agent in SUMO:
+  cd sumo_traffic
+  python sumo_rl_live.py --mode qlearning  --no-gui
+  python sumo_rl_live.py --mode sarsa      --no-gui
+  python sumo_rl_live.py --mode dp         --no-gui
+  python sumo_rl_live.py --mode montecarlo --no-gui
+  python sumo_rl_live.py --mode dqn        --no-gui
+  python sumo_rl_live.py --mode ac         --no-gui
+  python sumo_rl_live.py --mode compare    --no-gui  # compare all 7!
+
+
+
+============================================================
+OUTPUTS FOR RL_Project.ipynb
+============================================================
+
+--- Cell 1 ---
+Source: # ─────────────────────────────────────────────────────────────...
+Using device: cuda
+Environment setup complete.
+
+
+--- Cell 2 ---
+Source: # ─────────────────────────────────────────────────────────────...
+
+
+--- Cell 3 ---
+Source: env = SmartTrafficEnv()...
+[0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+State dim: 10
+Action dim: 4
+
+
+--- Cell 4 ---
+Source: # ─────────────────────────────────────────────────────────────...
+Fixed-Time Controller Results
+----------------------------------------
+avg_queue           : 77.654
+avg_wait            : 110.868
+total_throughput    : 1216.000
+avg_reward          : -0.152
+<Figure size 1920x480 with 3 Axes>
+[Image: rl project images/1.png]
+
+
+--- Cell 5 ---
+Source: # ─────────────────────────────────────────────────────────────...
+
+
+--- Cell 6 ---
+Source: # ─────────────────────────────────────────────────────────────...
+
+
+--- Cell 7 ---
+Source: # ─────────────────────────────────────────────────────────────...
+Episode  20 | Reward:  -144.40 | Queue:  107.94 | Wait:  155.64 | Epsilon: 0.961
+Episode  40 | Reward:  -118.31 | Queue:   93.97 | Wait:  138.25 | Epsilon: 0.923
+Episode  60 | Reward:   -92.50 | Queue:   80.41 | Wait:  114.42 | Epsilon: 0.887
+Episode  80 | Reward:  -105.46 | Queue:   89.76 | Wait:  130.51 | Epsilon: 0.852
+Episode 100 | Reward:  -126.31 | Queue:   98.70 | Wait:  142.13 | Epsilon: 0.819
+Episode 120 | Reward:  -118.53 | Queue:   89.41 | Wait:  136.88 | Epsilon: 0.786
+Episode 140 | Reward:  -122.78 | Queue:   95.84 | Wait:  146.44 | Epsilon: 0.756
+Episode 160 | Reward:   -99.33 | Queue:   86.69 | Wait:  124.73 | Epsilon: 0.726
+Episode 180 | Reward:   -88.16 | Queue:   77.94 | Wait:  114.50 | Epsilon: 0.697
+Episode 200 | Reward:  -101.26 | Queue:   86.05 | Wait:  126.21 | Epsilon: 0.670
+Episode 220 | Reward:   -99.88 | Queue:   82.87 | Wait:  124.31 | Epsilon: 0.644
+Episode 240 | Reward:   -92.50 | Queue:   82.61 | Wait:  119.40 | Epsilon: 0.618
+Episode 260 | Reward:   -62.53 | Queue:   66.06 | Wait:   94.10 | Epsilon: 0.594
+Episode 280 | Reward:   -76.28 | Queue:   75.58 | Wait:  109.75 | Epsilon: 0.571
+Episode 300 | Reward:  -104.98 | Queue:   85.66 | Wait:  126.27 | Epsilon: 0.548
+Episode 320 | Reward:  -102.27 | Queue:   86.46 | Wait:  130.23 | Epsilon: 0.527
+Episode 340 | Reward:  -106.98 | Queue:   90.44 | Wait:  131.46 | Epsilon: 0.506
+Episode 360 | Reward:   -85.40 | Queue:   77.79 | Wait:  117.92 | Epsilon: 0.486
+Episode 380 | Reward:   -81.26 | Queue:   74.98 | Wait:  109.12 | Epsilon: 0.467
+Episode 400 | Reward:   -70.66 | Queue:   71.01 | Wait:  102.70 | Epsilon: 0.449
+
+
+--- Cell 8 ---
+Source: # ─────────────────────────────────────────────────────────────...
+DQN Evaluation Results
+----------------------------------------
+avg_queue           : 54.997
+avg_wait            : 74.934
+total_throughput    : 1310.000
+avg_reward          : -0.049
+
+
+--- Cell 9 ---
+Source: # ─────────────────────────────────────────────────────────────...
+<Figure size 2160x600 with 3 Axes>
+[Image: rl project images/2.png]
+
+
+--- Cell 10 ---
+Source: # ─────────────────────────────────────────────────────────────...
+<Figure size 960x600 with 1 Axes>
+[Image: rl project images/3.png]
+
+
+--- Cell 11 ---
+Source: # ─────────────────────────────────────────────────────────────...
+DQN model saved successfully.
+Model path: saved_models/dqn_traffic_controller.pth
+
+
+--- Cell 12 ---
+Source: # ─────────────────────────────────────────────────────────────...
+
+
+--- Cell 13 ---
+Source: city_env = MultiIntersectionEnv()...
+dict_keys(['I1', 'I2', 'I3', 'I4'])
+
+
+--- Cell 14 ---
+Source: # ─────────────────────────────────────────────────────────────...
+
+
+--- Cell 15 ---
+Source: # ─────────────────────────────────────────────────────────────...
+<IPython.core.display.HTML object>
+Saving dqn_traffic_controller.pth to dqn_traffic_controller.pth
+
+
+--- Cell 16 ---
+Source: # ─────────────────────────────────────────────────────────────...
+Shared DQN model loaded successfully.
+
+
+--- Cell 17 ---
+Source: # Quick inference test...
+tensor([[-7.7672, -8.0018, -6.9072, -9.4062]], device='cuda:0')
+
+
+--- Cell 18 ---
+Source: # ─────────────────────────────────────────────────────────────...
+Multi-intersection simulation completed.
+
+
+--- Cell 19 ---
+Source: # ─────────────────────────────────────────────────────────────...
+<Figure size 2640x480 with 4 Axes>
+[Image: rl project images/4.png]
+
+
+--- Cell 20 ---
+Source: # ─────────────────────────────────────────────────────────────...
+=======================================================
+MULTI-INTERSECTION SMART TRAFFIC RESULTS
+=======================================================
+Final City Queue        : 256.99
+Final City Waiting Time : 358.68
+Final Throughput        : 3199.00
+Final Reward            : -0.3333
+
+
+--- Cell 21 ---
+Source: # ─────────────────────────────────────────────────────────────...
+I1 (12,)
+I2 (12,)
+I3 (12,)
+I4 (12,)
+
+
+--- Cell 22 ---
+Source: # ─────────────────────────────────────────────────────────────...
+
+
+--- Cell 23 ---
+Source: # ─────────────────────────────────────────────────────────────...
+
+
+--- Cell 24 ---
+Source: # ─────────────────────────────────────────────────────────────...
+Episode  10 | Reward:  -127.14 | Queue:   401.95 | Wait:   576.97 | Epsilon: 0.980
+Episode  20 | Reward:  -134.44 | Queue:   412.16 | Wait:   598.05 | Epsilon: 0.961
+Episode  30 | Reward:  -120.93 | Queue:   382.58 | Wait:   553.90 | Epsilon: 0.942
+Episode  40 | Reward:  -141.76 | Queue:   431.05 | Wait:   617.18 | Epsilon: 0.923
+Episode  50 | Reward:  -134.17 | Queue:   415.73 | Wait:   601.37 | Epsilon: 0.905
+Episode  60 | Reward:  -126.81 | Queue:   397.94 | Wait:   575.65 | Epsilon: 0.887
+Episode  70 | Reward:  -131.40 | Queue:   410.07 | Wait:   592.62 | Epsilon: 0.869
+Episode  80 | Reward:  -117.86 | Queue:   380.74 | Wait:   548.62 | Epsilon: 0.852
+Episode  90 | Reward:  -124.20 | Queue:   399.31 | Wait:   573.05 | Epsilon: 0.835
+Episode 100 | Reward:  -132.23 | Queue:   416.90 | Wait:   601.19 | Epsilon: 0.819
+Episode 110 | Reward:  -133.77 | Queue:   418.96 | Wait:   600.82 | Epsilon: 0.802
+Episode 120 | Reward:  -133.66 | Queue:   416.21 | Wait:   598.28 | Epsilon: 0.786
+Episode 130 | Reward:  -135.71 | Queue:   422.80 | Wait:   608.87 | Epsilon: 0.771
+Episode 140 | Reward:  -129.28 | Queue:   411.14 | Wait:   592.32 | Epsilon: 0.756
+Episode 150 | Reward:  -116.98 | Queue:   379.24 | Wait:   549.49 | Epsilon: 0.741
+Episode 160 | Reward:  -122.89 | Queue:   396.39 | Wait:   570.31 | Epsilon: 0.726
+Episode 170 | Reward:  -119.61 | Queue:   392.88 | Wait:   559.12 | Epsilon: 0.712
+Episode 180 | Reward:  -117.85 | Queue:   380.65 | Wait:   554.83 | Epsilon: 0.697
+Episode 190 | Reward:  -122.33 | Queue:   403.00 | Wait:   568.66 | Epsilon: 0.684
+Episode 200 | Reward:  -129.40 | Queue:   404.62 | Wait:   588.20 | Epsilon: 0.670
+Episode 210 | Reward:  -130.32 | Queue:   414.13 | Wait:   595.62 | Epsilon: 0.657
+Episode 220 | Reward:  -120.91 | Queue:   398.92 | Wait:   570.26 | Epsilon: 0.644
+Episode 230 | Reward:  -107.04 | Queue:   366.21 | Wait:   525.51 | Epsilon: 0.631
+Episode 240 | Reward:  -114.46 | Queue:   376.95 | Wait:   551.28 | Epsilon: 0.618
+Episode 250 | Reward:  -138.27 | Queue:   432.87 | Wait:   618.78 | Epsilon: 0.606
+Episode 260 | Reward:  -109.62 | Queue:   368.08 | Wait:   529.02 | Epsilon: 0.594
+Episode 270 | Reward:  -108.81 | Queue:   368.49 | Wait:   533.12 | Epsilon: 0.582
+Episode 280 | Reward:  -103.16 | Queue:   351.61 | Wait:   516.89 | Epsilon: 0.571
+Episode 290 | Reward:  -109.28 | Queue:   375.46 | Wait:   540.78 | Epsilon: 0.560
+Episode 300 | Reward:  -115.65 | Queue:   379.01 | Wait:   549.55 | Epsilon: 0.548
+
+
+--- Cell 25 ---
+Source: coop_results = train_cooperative_dqn(...
+Episode  10 | Reward:   -90.26 | Queue:   333.01 | Wait:   473.68 | Epsilon: 0.538
+Episode  20 | Reward:  -110.67 | Queue:   381.40 | Wait:   543.12 | Epsilon: 0.527
+Episode  30 | Reward:  -108.44 | Queue:   372.11 | Wait:   537.03 | Epsilon: 0.517
+Episode  40 | Reward:  -111.31 | Queue:   374.14 | Wait:   546.79 | Epsilon: 0.506
+Episode  50 | Reward:  -113.91 | Queue:   383.39 | Wait:   551.23 | Epsilon: 0.496
+Episode  60 | Reward:  -103.20 | Queue:   359.37 | Wait:   519.51 | Epsilon: 0.486
+Episode  70 | Reward:  -105.83 | Queue:   368.27 | Wait:   534.12 | Epsilon: 0.477
+Episode  80 | Reward:   -96.06 | Queue:   345.06 | Wait:   498.70 | Epsilon: 0.467
+Episode  90 | Reward:   -94.94 | Queue:   345.59 | Wait:   500.15 | Epsilon: 0.458
+Episode 100 | Reward:  -107.39 | Queue:   367.97 | Wait:   536.19 | Epsilon: 0.449
+Episode 110 | Reward:  -103.83 | Queue:   365.76 | Wait:   525.75 | Epsilon: 0.440
+Episode 120 | Reward:  -112.89 | Queue:   377.04 | Wait:   557.23 | Epsilon: 0.431
+Episode 130 | Reward:   -98.01 | Queue:   353.99 | Wait:   512.95 | Epsilon: 0.423
+Episode 140 | Reward:   -93.59 | Queue:   337.88 | Wait:   485.54 | Epsilon: 0.414
+Episode 150 | Reward:   -89.98 | Queue:   336.47 | Wait:   481.86 | Epsilon: 0.406
+Episode 160 | Reward:   -95.06 | Queue:   347.23 | Wait:   505.38 | Epsilon: 0.398
+Episode 170 | Reward:   -98.57 | Queue:   356.06 | Wait:   512.03 | Epsilon: 0.390
+Episode 180 | Reward:   -96.93 | Queue:   350.28 | Wait:   502.21 | Epsilon: 0.383
+Episode 190 | Reward:  -100.38 | Queue:   358.02 | Wait:   512.32 | Epsilon: 0.375
+Episode 200 | Reward:   -98.46 | Queue:   360.60 | Wait:   515.80 | Epsilon: 0.368
+
+
+--- Cell 26 ---
+Source: # ─────────────────────────────────────────────────────────────...
+<Figure size 2160x600 with 3 Axes>
+[Image: rl project images/5.png]
+
+
+--- Cell 27 ---
+Source: # ─────────────────────────────────────────────────────────────...
+
+
+--- Cell 28 ---
+Source: # ─────────────────────────────────────────────────────────────...
+============================================================
+COOPERATIVE MULTI-AGENT DQN RESULTS
+============================================================
+final_queue         : 287.616
+final_wait          : 418.295
+final_throughput    : 5643.000
+final_reward        : -0.429
+
+
+--- Cell 29 ---
+Source: # ─────────────────────────────────────────────────────────────...
+<Figure size 1680x1200 with 4 Axes>
+[Image: rl project images/6.png]
+
+
+--- Cell 30 ---
+Source: # ─────────────────────────────────────────────────────────────...
+Cooperative DQN model saved successfully.
+
